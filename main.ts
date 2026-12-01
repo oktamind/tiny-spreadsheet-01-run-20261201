@@ -14,7 +14,7 @@ const q=()=>{
 const n=t[i++];
 if(n[1])return["l",+n[1]];
 if(n[2])return["l",n[2].slice(1,-1).replaceAll('""','"')];
-if(n[3]){const s=n[3].split(":"),A=at(s[0]);if(s.length<2)return["r",A[0],A[1],A[0],A[1]];const B=at(s[1]);return["g",A[0],A[1],B[0],B[1]]}
+if(n[3]){const s=n[3].split(":"),A=at(s[0]);if(s.length<2)return["r",...A,...A];const B=at(s[1]);return["g",...A,...B]}
 if(n[4]){const w=n[4];if(o("(")){i++;const a=[];while(!o(")"))a.push(c()),o(",")&&i++;i++;return["f",w,a]}return["m",w]}
 const y=c();i++;return y;
 };
@@ -26,7 +26,7 @@ const W=s=>{
 const M={},O=[];
 for(const l of s.split("\n")){
 if(!l)continue;
-const[p,v]=l.split("\t"),[c,w]=at(p),x={c,r:w};
+const[p,v]=l.split("\t"),[c,w]=at(p),x={};
 if(v[0]=="="){x.a=P(v.slice(1));O.push(p)}
 else x.v=v[0]=="'"?v.slice(1):{TRUE:!0,FALSE:!1}[v]??(/^-?[\d.]+$/.test(v)?+v:v);
 M[w*32+c]=x;
@@ -39,7 +39,7 @@ return!x?null:!x.a?x.v:V.has(x)?er("C"):x.v??(V.add(x),x.v=J(x.a)??0,V.delete(x)
 const NT=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 let m;
 const N=v=>v===+v?v:v===null?0:ie(v)?v:v===!!v?+v:(m=NT.exec(v))?m[2]?+m[1]/100:+m[1]:er("V");
-const T=v=>typeof v=="string"?v:v===null?"":ie(v)?v:v===!!v?v?"TRUE":"FALSE":""+(+v.toPrecision(15)||0);
+const T=v=>typeof v=="string"?v:v===null?"":ie(v)?v:v===!!v?v?"TRUE":"FALSE":+v.toPrecision(15)+"";
 const B=v=>{if(v===!!v||ie(v))return v;return v===null?!1:v===+v?v!=0:{TRUE:!0,FALSE:!1}[v]??er("V")};
 const rk=v=>v===+v?0:typeof v=="string"?1:2;
 const C=(a,b)=>{
@@ -154,7 +154,7 @@ return{"+":x+y,"-":x-y,"*":x*y,"/":y==0?er("D"):x/y}[o];
 }
 }
 }
-const fm=v=>ie(v)?v.e:v===!!v?v?"TRUE":"FALSE":typeof v=="string"?JSON.stringify(v):""+(v||0);
+const fm=v=>ie(v)?v.e:v===!!v?v?"TRUE":"FALSE":typeof v=="string"?JSON.stringify(v):v+"";
 return O.map(r=>{const[c,w]=at(r);return r+"\t"+fm(G(c,w))+"\n"}).join("");
 };
 const{MAKEFUN_INPUT_DIR:IN="/input",MAKEFUN_OUTPUT_DIR:OUT="/output"}=process.env;
